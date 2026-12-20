@@ -1,201 +1,179 @@
-"""AI Resume Intelligence — Streamlit app entry point with Anthropic design system."""
+"""AI Resume Intelligence — Clean Minimal SaaS Dashboard Entry Point."""
 
+import time
 import PyPDF2
 import streamlit as st
 from resume_analyzer.matcher import analyze_match
 from resume_analyzer.recommender import get_recommendations
 
-# Anthropic design tokens
-COLORS = {
-    "primary": "#262624",
-    "canvas": "#FAF9F5",
-    "ink": "#141413",
-    "body": "#30302E",
-    "muted": "#5E5D59",
-    "neutral_1": "#E8E6DC",
-    "focus_ring": "#154C92",
-}
-
-FONT = {
-    "display": "anthropicSerif",
-    "ui": "anthropicSans",
-}
-
-STYCSS = f"""
-/* Anthropic-inspired design system */
-:root {{
-    --primary: {COLORS["primary"]};
-    --canvas: {COLORS["canvas"]};
-    --ink: {COLORS["ink"]};
-    --body: {COLORS["body"]};
-    --muted: {COLORS["muted"]};
-    --neutral-1: {COLORS["neutral_1"]};
-    --focus-ring: {COLORS["focus_ring"]};
-}}
-
-:root {{
-    --section-padding: 96px;
-    --card-padding: 32px;
-    --section-spacing: 24px;
-    --form-padding: 16px;
-}}
-
-.stApp {{
-    background: var(--canvas);
-    color: var(--body);
-    font-family: var(--font-ui);
-}}
-
-.stTitle {{
-    font-family: var(--font-display);
-    font-size: 48px;
-    font-weight: 350;
-    line-height: 1.16;
-    letter-spacing: 9.6px;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin-bottom: 0;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--neutral-1);
-}}
-
-.stHeader {{
-    font-family: var(--font-ui);
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--ink);
-    margin-top: 0;
-}}
-
-/* Section separators */
-hr {{
-    border: none;
-    border-top: 1px solid var(--neutral-1);
-    margin: var(--section-spacing) 0;
-}}
-
-.stTextInput > label,
-.stTextArea > label {{
-    font-family: var(--font-ui);
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--body);
-}}
-
-.stFileUploader {{
-    background: var(--neutral-1);
-    border-radius: 16px;
-    padding: var(--card-padding);
-    margin: var(--section-spacing) 0;
-    border: 1px solid var(--hairline);
-}}
-
-.stButton > button {{
-    font-family: var(--font-ui);
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.54;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    width: 100%;
-    height: 28px;
-    padding: 8px 20px 8px 24px;
-    border-radius: 9999px;
-    border: 1px solid var(--hairline);
-    background: var(--primary);
-    color: #FFFFFF;
-    margin: 8px 0;
-    transition: opacity 0.2s;
-    font-size: 13px;
-}}
-
-.stButton > button:hover {{
-    opacity: 0.6;
-}}
-
-.stButton > button:focus:focus-visible {{
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-}}
-
-.stMetric {{
-    background: var(--neutral-1);
-    border-radius: 16px;
-    padding: 16px;
-    margin: 8px 0;
-}}
-
-.stProgress > div > div {{
-    background: var(--primary);
-    border-radius: 9999px;
-    height: 8px;
-}}
-
-.stSuccess {{
-    background: var(--neutral-1);
-    border-radius: 16px;
-    padding: 16px;
-    margin: 16px 0;
-}}
-
-.stWarning {{
-    background: var(--neutral-1);
-    border-radius: 16px;
-    padding: 16px;
-    margin: 16px 0;
-}}
-
-.stExpanderHeader {{
-    font-family: var(--font-ui);
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--ink);
-}}
-
-.stSidebar {{
-    background: var(--canvas);
-    padding: 24px;
-}}
-
-.stSidebar > h1,
-.stSidebar > h2,
-.stSidebar > h3 {{
-    color: var(--ink);
-    margin-top: 0;
-    margin-bottom: 24px;
-}}
-
-.stTextArea > div > div {{
-    border-radius: 8px;
-    border: 1px solid var(--hairline);
-    background: var(--canvas);
-}}
-
-.stSelectbox > div > div {{
-    border-radius: 8px;
-}}
-
-/* Improve widget spacing */
-.stMainBlockContainer {{
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-}}
-"""
-
+# Page Config
 st.set_page_config(
     page_title="AI Resume Intelligence",
     page_icon="📄",
-    layout="centered",
+    layout="wide",
 )
+
+# Anthropic-inspired Clean Minimal SaaS Styling
+STYCSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #262624;
+    --canvas: #FAF9F5;
+    --ink: #141413;
+    --body: #30302E;
+    --muted: #5E5D59;
+    --neutral-1: #E8E6DC;
+    --neutral-2: #F5F4ED;
+    --focus-ring: #154C92;
+    --success: #2E7D32;
+    --warning: #ED6C02;
+    --error: #D9453F;
+}
+
+.stApp {
+    background: var(--canvas);
+    color: var(--body);
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+}
+
+.main-title {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 32px;
+}
+
+.card {
+    background: var(--neutral-2);
+    border: 1px solid var(--neutral-1);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.metric-card {
+    background: var(--neutral-2);
+    border: 1px solid var(--neutral-1);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.metric-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.metric-label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.pill-matched {
+    background-color: #E8F5E9;
+    color: #2E7D32;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-block;
+    margin: 4px;
+    border: 1px solid #C8E6C9;
+}
+
+.pill-missing {
+    background-color: #FFEBEE;
+    color: #C62828;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-block;
+    margin: 4px;
+    border: 1px solid #FFCDD2;
+}
+
+.stButton > button {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    border-radius: 9999px;
+    padding: 8px 24px;
+    font-weight: 500;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    opacity: 0.85;
+    background-color: var(--primary);
+    color: #FFFFFF;
+}
+</style>
+"""
 
 st.markdown(STYCSS, unsafe_allow_html=True)
 
-st.title("AI Resume Intelligence")
+# Header Section
+st.markdown('<div class="main-title">AI Resume Intelligence</div>', unsafe_allow_html=True)
+st.markdown('<div class="subtitle">Match candidate resumes against job descriptions, uncover skill gaps, and get actionable improvement recommendations instantly.</div>', unsafe_allow_html=True)
 
-with st.sidebar:
-    st.header("Inputs")
-    st.markdown("### Upload or paste your resume below")
+# Sample Data Presets
+SAMPLE_RESUME = """Jane Doe
+Software Engineer
+jane.doe@email.com | github.com/jdoe
+
+EXPERIENCE
+Software Engineer • TechCorp Labs • 2022-Present
+- Developed and maintained Python/Django web applications serving 10K+ daily users
+- Optimized database queries and implemented caching with Redis, reducing API response time by 40%
+- Built RESTful APIs using Django REST Framework; integrated with AWS S3 for media storage
+- Deployed applications to AWS using Docker and Kubernetes
+
+EDUCATION
+BS Computer Science, UC Berkeley • 2018-2022"""
+
+SAMPLE_JD = """Senior Software Engineer • AI-First Startup
+Looking for a full-stack engineer to help ship our AI recruitment platform.
+
+REQUIRED SKILLS
+- Python, Django REST Framework
+- AWS (EC2, S3) and Docker
+- PostgreSQL, Redis
+- Experience with machine learning model deployment
+
+PREFERRED
+- React experience
+- Kubernetes + Helm
+- CI/CD pipeline experience"""
+
+# Main Layout: 2 Columns (Inputs vs Results)
+col_input, col_results = st.columns([1, 1], gap="large")
+
+with col_input:
+    st.markdown("### 📥 Input Panel")
+
+    # Sample Data Button
+    if st.button("⚡ Load Sample Demo Data"):
+        st.session_state["resume_text"] = SAMPLE_RESUME
+        st.session_state["jd_text"] = SAMPLE_JD
+        st.rerun()
+
     uploaded_file = st.file_uploader(
         "Upload Resume (PDF or TXT)",
         type=["pdf", "txt"],
@@ -210,45 +188,86 @@ with st.sidebar:
         else:
             resume_text = uploaded_file.read().decode("utf-8", errors="ignore")
 
-    if not resume_text:
-        resume_text = st.text_area(
-            "Or paste your resume text",
-            height=150,
-            placeholder="Paste your resume content here...",
-        )
+    # Fallback to session state or text area
+    if not resume_text and "resume_text" in st.session_state:
+        resume_text = st.session_state["resume_text"]
 
-    st.markdown("### Job Description")
-    job_description = st.text_area(
-        "Job Description",
-        height=200,
-        placeholder="Paste the job description here...",
+    resume_input = st.text_area(
+        "Resume Text",
+        value=resume_text,
+        height=220,
+        placeholder="Upload a file or paste resume content here...",
     )
-    # Run analysis automatically when both inputs are present
-    if resume_text.strip() and job_description.strip():
-        match_score, matched_skills = analyze_match(resume_text, job_description)
-        missing_skills, tips, readiness = get_recommendations(
-            resume_text, job_description, match_score, matched_skills
-        )
 
-        col1, col2 = st.columns(2)
-        with col1:
-            st.metric(label="Match Score", value=f"{match_score:.1f}%")
-        with col2:
-            st.metric(label="Job Readiness", value=f"{readiness}%")
+    default_jd = st.session_state.get("jd_text", "")
+    jd_input = st.text_area(
+        "Job Description",
+        value=default_jd,
+        height=220,
+        placeholder="Paste the target job description here...",
+    )
 
+with col_results:
+    st.markdown("### 📊 Analysis Dashboard")
+
+    if resume_input.strip() and jd_input.strip():
+        with st.spinner("Analyzing resume and computing match..."):
+            time.sleep(0.4) # smooth transition
+            match_score, matched_skills = analyze_match(resume_input, jd_input)
+            missing_skills, tips, readiness = get_recommendations(
+                resume_input, jd_input, match_score, matched_skills
+            )
+
+        # Metric Cards Row
+        m1, m2 = st.columns(2)
+        with m1:
+            st.markdown(f"""
+                <div class="metric-card">
+                    <div class="metric-value">{match_score:.1f}%</div>
+                    <div class="metric-label">Match Score</div>
+                </div>
+            """, unsafe_allow_html=True)
+        with m2:
+            st.markdown(f"""
+                <div class="metric-card">
+                    <div class="metric-value">{readiness}%</div>
+                    <div class="metric-label">Job Readiness</div>
+                </div>
+            """, unsafe_allow_html=True)
+
+        st.markdown("<br>", unsafe_allow_html=True)
+        st.markdown("**Match Progress**")
         st.progress(min(max(match_score / 100.0, 0.0), 1.0))
 
+        # Keyword Pills Card
+        st.markdown("### 🔍 Keyword Alignment")
+        st.markdown('<div class="card">', unsafe_allow_html=True)
+        st.markdown("**Matched Skills / Keywords:**")
+        if matched_skills:
+            for skill in matched_skills[:10]:
+                st.markdown(f'<span class="pill-matched">✓ {skill}</span>', unsafe_allow_html=True)
+        else:
+            st.info("No strong keyword matches found.")
+
+        st.markdown("<br><strong>Missing / Gaps to Highlight:</strong>", unsafe_allow_html=True)
         if missing_skills:
-            st.warning("Skills to highlight or learn:")
-            for skill in missing_skills:
-                st.markdown(f"- **{skill}**")
+            for skill in missing_skills[:6]:
+                st.markdown(f'<span class="pill-missing">✗ {skill}</span>', unsafe_allow_html=True)
+        else:
+            st.success("No major skill gaps detected!")
+        st.markdown('</div>', unsafe_allow_html=True)
 
-        st.markdown("#### Resume Improvements")
+        # Recommendations Card
+        st.markdown("### 💡 Actionable Improvements")
+        st.markdown('<div class="card">', unsafe_allow_html=True)
         for i, tip in enumerate(tips, 1):
-            st.markdown(f"{i}. {tip}")
+            st.markdown(f"**{i}.** {tip}")
+        st.markdown('</div>', unsafe_allow_html=True)
 
-        with st.expander("Matched Keywords", expanded=True):
-            if matched_skills:
-                st.write(", ".join(matched_skills))
-            else:
-                st.info("No strong keyword matches found.")
+    else:
+        st.markdown("""
+            <div class="card" style="text-align: center; padding: 60px 20px; color: #5E5D59;">
+                <h3>Ready to Analyze</h3>
+                <p>Upload a resume and enter a job description on the left, or click <b>"Load Sample Demo Data"</b> to see the dashboard in action.</p>
+            </div>
+        """, unsafe_allow_html=True)
