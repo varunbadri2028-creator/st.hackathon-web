@@ -13,10 +13,10 @@ st.set_page_config(
     layout="wide",
 )
 
-# Unified Inter Font Styling for Entire Site
+# Anthropic Official Typography Pairing (Newsreader Serif for Headings + Inter for UI/Body)
 STYCSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&display=swap');
 
 :root {
     --primary: #262624;
@@ -32,24 +32,31 @@ STYCSS = """
     --error: #D9453F;
 }
 
-.stApp, h1, h2, h3, h4, h5, h6, .stMarkdown, p, span, div, label {
-    font-family: 'Inter', sans-serif !important;
+/* Global Font Application matching Anthropic's editorial design system */
+.stApp, p, span, div, label, input, button, .stMarkdown {
+    font-family: 'Inter', -apple-system, sans-serif !important;
+    color: var(--body);
+}
+
+h1, h2, h3, h4, h5, h6, .main-title {
+    font-family: 'Newsreader', Georgia, serif !important;
+    color: var(--ink) !important;
+    font-weight: 400 !important;
 }
 
 .stApp {
     background: var(--canvas);
-    color: var(--body);
 }
 
 .main-title {
-    font-size: 38px;
-    font-weight: 700;
+    font-size: 46px !important;
     letter-spacing: -0.5px;
-    color: var(--ink);
     margin-bottom: 2px;
+    line-height: 1.15;
 }
 
 .subtitle {
+    font-family: 'Inter', sans-serif !important;
     font-size: 15px;
     color: var(--muted);
     margin-bottom: 28px;
@@ -72,8 +79,9 @@ STYCSS = """
 }
 
 .metric-value {
-    font-size: 28px;
-    font-weight: 700;
+    font-family: 'Newsreader', Georgia, serif !important;
+    font-size: 32px !important;
+    font-weight: 500;
     color: var(--ink);
 }
 
