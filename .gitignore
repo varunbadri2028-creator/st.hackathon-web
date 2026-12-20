@@ -1,0 +1,20 @@
+# Environment
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Streamlit
+.streamlit/
+.cache/
+.stlite/
+
+# Data
+*.pdf
+*.docx
+uploads/
+
+# IDE
+.vscode/
+.idea/
