@@ -13,10 +13,10 @@ st.set_page_config(
     layout="wide",
 )
 
-# Anthropic-inspired Clean Minimal SaaS Styling & Typography
+# Unified Inter Font Styling for Entire Site
 STYCSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
     --primary: #262624;
@@ -32,29 +32,24 @@ STYCSS = """
     --error: #D9453F;
 }
 
+.stApp, h1, h2, h3, h4, h5, h6, .stMarkdown, p, span, div, label {
+    font-family: 'Inter', sans-serif !important;
+}
+
 .stApp {
     background: var(--canvas);
     color: var(--body);
-    font-family: 'Inter', sans-serif;
-}
-
-h1, h2, h3, h4, h5, h6, .stMarkdown {
-    font-family: 'Inter', sans-serif;
-    color: var(--ink);
 }
 
 .main-title {
-    font-family: 'Instrument Serif', serif;
-    font-size: 52px;
-    font-weight: 400;
+    font-size: 38px;
+    font-weight: 700;
     letter-spacing: -0.5px;
     color: var(--ink);
     margin-bottom: 2px;
-    line-height: 1.1;
 }
 
 .subtitle {
-    font-family: 'Inter', sans-serif;
     font-size: 15px;
     color: var(--muted);
     margin-bottom: 28px;
@@ -77,14 +72,12 @@ h1, h2, h3, h4, h5, h6, .stMarkdown {
 }
 
 .metric-value {
-    font-family: 'Inter', sans-serif;
     font-size: 28px;
     font-weight: 700;
     color: var(--ink);
 }
 
 .metric-label {
-    font-family: 'Inter', sans-serif;
     font-size: 13px;
     color: var(--muted);
     margin-top: 4px;
